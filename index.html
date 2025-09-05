@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head><meta charset="utf-8"><title>Vercel Smoke Test</</title></head>
+  <body style="font-family:system-ui; padding:24px">
+    <h1>Vercel Smoke Test</h1>
+    <p>Se tudo estiver OK, a API responderá abaixo:</p>
+    <pre id="status">Testando...</pre>
+    <script>
+      fetch('/api/availability?op=getDisabled')
+        .then(r => r.json())
+        .then(j => document.getElementById('status').textContent = 'API OK → ' + JSON.stringify(j))
+        .catch(e => document.getElementById('status').textContent = 'API FALHOU → ' + e);
+    </script>
+  </body>
+</html>
